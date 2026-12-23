@@ -59,7 +59,7 @@
 
     import('../vendor/maplibre/maplibre-gl.mjs').then(function (ml) {
       caja.hidden = false;
-      var limites = LUGARES.map(function (l) { return l.punto; });
+      var limites = LUGARES.reduce(function (b, l) { return b.extend(l.punto); }, new ml.LngLatBounds());
       var mapa = new ml.Map({
         container: caja, style: ESTILO, bounds: limites, fitBoundsOptions: { padding: 90 },
         cooperativeGestures: true, attributionControl: { compact: false },
