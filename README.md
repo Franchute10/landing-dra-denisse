@@ -19,7 +19,7 @@ Web estática, sin compilación ni dependencias. Para verla en tu computadora: `
 
 Con `supabaseUrl` y `supabaseClave` puestos en `js/config.js`, el formulario guarda en el sistema interno. Mientras estén vacíos, usa el Apps Script de Google Sheets y el asistente no muestra horarios: toma el pedido y sigue por WhatsApp.
 
-La página dice "Recibimos tu pedido" solo si la respuesta es `{"ok": true}`. En el Apps Script también se acepta `{"result": "success"}`. Con cualquier otra respuesta, pide enviar los datos por WhatsApp. Para que el Apps Script confirme, `doPost` debe terminar así:
+La página dice "Recibimos tu pedido" solo si la respuesta es `{"ok": true}`. En el Apps Script también se acepta `{"result": "success"}`. Con cualquier otra respuesta, pide enviar los datos por WhatsApp. El Apps Script publicado ya responde así (probado el 2026-12-22, la fila llega a la pestaña `Leads`). Si se cambia, `doPost` debe seguir terminando así:
 
 ```js
 return ContentService.createTextOutput(JSON.stringify({ ok: true }))
