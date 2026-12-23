@@ -63,7 +63,10 @@
     return ext;
   }
 
+  var tres = null; // la versión 3D, cuando está lista
+
   function pintar(edad) {
+    if (tres) { tres.poner(edad); textos(edad); return; }
     var avance = Math.min(1, (edad - 4) / 9);
     var a = 23 + 5 * avance, b = 33 + 9 * avance;
     var vistos = {};
@@ -107,16 +110,49 @@
     var centro = fin.y * 0.66;
     var lectura = document.getElementById('lectura');
     document.getElementById('sutura').setAttribute('d', 'M0 6V' + (centro - 4.5));
-    lectura.textContent = edad + ' años';
     lectura.style.top = (centro + 5) / 52 * 100 + '%'; // 5 y 52 salen del viewBox del dibujo
-    document.getElementById('nota-edad').textContent = nota(edad);
-    rango.setAttribute('aria-valuetext', edad + ' años');
+    textos(edad);
   }
 
-  rango.addEventListener('input', function () { pintar(+rango.value); });
+  function textos(edad, sinNota) {
+    document.getElementById('lectura').textContent = edad + ' años';
+    rango.setAttribute('aria-valuetext', edad + ' años');
+    if (!sinNota) document.getElementById('nota-edad').textContent = nota(edad);
+  }
+
+  var tocado = false;
+  rango.addEventListener('input', function () { tocado = true; pintar(+rango.value); });
   document.getElementById('pedir-edad').addEventListener('click', function () {
     var campo = document.getElementById('edad');
     if (campo) campo.value = rango.value;
   });
   pintar(+rango.value);
+
+  // El dibujo plano se ve de inmediato. El 3D llega después, sin frenar la carga de la página.
+  function subirA3D() {
+    var figura = svg.closest('figure'), lectura = document.getElementById('lectura');
+    var quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    import('./portada3d.js').then(function (m) {
+      tres = m.montar(figura, {
+        piezas: PIEZAS, quieto: quieto,
+        alPintar: function (p) { lectura.style.left = (p[0] * 100 - 50).toFixed(2) + '%'; lectura.style.top = (p[1] * 100).toFixed(2) + '%'; }
+      });
+      figura.classList.add('con-3d');
+      if (quieto || tocado) return pintar(+rango.value);
+      // Presentación: crece de los 4 años a la edad inicial, salvo que la persona mueva el control
+      var fin = +rango.value, edad = 4;
+      (function crecer() {
+        if (tocado) return;
+        rango.value = edad;
+        tres.poner(edad); textos(edad, true);
+        if (edad++ < fin) setTimeout(crecer, edad === 5 ? 900 : 650);
+      })();
+    }).catch(function () { tres = null; figura.classList.remove('con-3d'); });
+  }
+  var conexion = navigator.connection || {};
+  if (window.WebGLRenderingContext && !conexion.saveData) {
+    var esperar = window.requestIdleCallback || function (f) { setTimeout(f, 300); };
+    if (document.readyState === 'complete') esperar(subirA3D);
+    else addEventListener('load', function () { esperar(subirA3D); });
+  }
 })();

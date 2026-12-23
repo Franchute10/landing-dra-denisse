@@ -5,10 +5,16 @@ Web estática, sin compilación ni dependencias. Para verla en tu computadora: `
 | Archivo | Qué contiene |
 | --- | --- |
 | `index.html` | Página principal: ortopedia maxilar para niños y formulario |
-| `ortodoncia-y-estetica.html` | Servicios para adolescentes y adultos |
+| `ortodoncia-surco-miraflores.html`, `estetica-dental-lima.html` | Servicios para adolescentes y adultos |
+| `mordida-cruzada-ninos.html`, `mordida-abierta-ninos.html`, `expansor-de-paladar-ninos.html` | Guías para papás y mamás, una por búsqueda |
+| `404.html`, `robots.txt`, `sitemap.xml`, `site.webmanifest` | Página de error y archivos para buscadores y navegadores |
 | `privacidad.html` | Política de privacidad |
 | `js/config.js` | WhatsApp y dónde se guardan los contactos |
 | `js/arco.js` | Dibujo de los dientes según la edad |
+| `js/dientes3d.js` | Motor 3D propio (5 KB comprimido) y formas de los dientes |
+| `js/portada3d.js`, `js/mordida3d.js` | Escenas 3D de la portada y de las cuatro señales |
+| `js/movimiento.js` | Movimiento al bajar por la página |
+| `js/videos.js` | Lista de videos cortos. Se agrega una línea por video |
 | `js/contactos.js` | Guardado de contactos y pedidos de cita |
 | `js/formulario.js` | Formulario de evaluación |
 | `js/respuestas.js` | Lo que contesta el asistente. Se edita sin tocar código |
@@ -30,9 +36,30 @@ return ContentService.createTextOutput(JSON.stringify({ ok: true }))
 
 Es automático y responde con textos fijos, sin inteligencia artificial, para que nunca invente un diagnóstico, un precio o un horario. Con el sistema interno conectado ofrece los horarios libres y los aparta "por confirmar".
 
+## Movimiento y 3D
+
+Primero se ve un dibujo plano y el 3D llega cuando la página ya cargó. Si el equipo no tiene WebGL, tiene activado el ahorro de datos o falla algo, queda el dibujo plano. Con "reducir movimiento" activado, los cambios son inmediatos.
+
+## Posicionamiento en Google
+
+Cada página responde a una sola búsqueda, para que no compitan entre sí. La frase va en el título, el encabezado y la dirección.
+
+| Página | Búsqueda |
+| --- | --- |
+| `index.html` | ortopedia maxilar en niños, Lima |
+| `mordida-cruzada-ninos.html` | mordida cruzada niños |
+| `mordida-abierta-ninos.html` | mordida abierta niños |
+| `expansor-de-paladar-ninos.html` | expansor de paladar para niños |
+| `ortodoncia-surco-miraflores.html` | ortodoncia en Surco, ortodoncia Miraflores |
+| `estetica-dental-lima.html` | estética dental Lima, diseño de sonrisa |
+
+Al agregar o quitar una página, actualiza `sitemap.xml` y el pie. Google solo lee `robots.txt` en la raíz de un dominio, así que el de este repo sirve recién con dominio propio. Mientras tanto, `sitemap.xml` se puede enviar desde Search Console.
+
 ## Al cambiar de dominio
 
-Reemplaza `https://franchute10.github.io/landing-dra-denisse/` en los tres HTML (enlace canónico, imagen para compartir y datos estructurados).
+```sh
+sed -i 's|https://franchute10.github.io/landing-dra-denisse/|https://NUEVO-DOMINIO/|g' *.html sitemap.xml robots.txt
+```
 
 ## Medición
 
