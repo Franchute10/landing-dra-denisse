@@ -71,6 +71,15 @@
         }
       });
       mapa.addControl(new ml.NavigationControl({ showCompass: false }));
+
+      // Si las calles no llegan a cargar, se oculta el mapa vacío
+      var listo = false;
+      mapa.once('load', function () { listo = true; });
+      mapa.on('error', function (e) {
+        if (listo || e.sourceId !== 'calles') return;
+        caja.hidden = true;
+        document.querySelectorAll('[data-lugar]').forEach(function (b) { b.hidden = true; });
+      });
       var quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
       LUGARES.forEach(function (l) {
@@ -84,7 +93,7 @@
         pin.lastChild.textContent = l.nombre;
         pin.setAttribute('aria-label', 'Acercar el mapa a ' + l.nombre);
         pin.addEventListener('click', acercar);
-        new ml.Marker({ element: pin, anchor: 'bottom' }).setLngLat(l.punto).addTo(mapa);
+        new ml.Marker({ element: pin, anchor: 'bottom-left' }).setLngLat(l.punto).addTo(mapa);
 
         var boton = document.querySelector('[data-lugar="' + l.id + '"]');
         boton.hidden = false;
