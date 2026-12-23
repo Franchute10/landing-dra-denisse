@@ -61,7 +61,9 @@ h3{font-size:1.45rem;line-height:1.2;font-weight:600}
 .portada{background:var(--bruma);overflow:hidden}
 .portada .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(40px,5vw,72px)}
 .portada .bajada{font-size:1.28rem;line-height:1.5;margin-top:26px;max-width:34ch}
-.portada .acciones{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.portada .otros{margin-top:20px;font-size:1.05rem;max-width:46ch}
+.portada .acciones .enlace{margin:0;padding:12px 10px;font:600 1.125rem/1.2 var(--titulos)}
+.portada .acciones{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:34px}
 .edades figure{position:relative}
 .lienzo{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
 .con-3d .lienzo{opacity:1;pointer-events:auto;touch-action:pan-y;cursor:grab;transition:opacity .5s}
@@ -286,6 +288,9 @@ input[type=radio],input[type=checkbox]{accent-color:var(--morado);width:20px;hei
 /* Asistente */
 .abrir-chat{position:fixed;right:18px;bottom:18px;z-index:15;display:flex;align-items:center;gap:10px;border:0;border-radius:999px 999px 6px 999px;background:var(--tinta);color:#fff;padding:12px 20px 12px 12px;font:600 1.1rem/1 var(--titulos);cursor:pointer;box-shadow:0 3px 12px rgb(44 33 80/.35)}
 .abrir-chat img{width:34px;height:34px;padding:4px;border-radius:50%;background:#fff}
+.aviso-medicion{position:fixed;left:18px;right:18px;bottom:18px;z-index:16;max-width:560px;padding:18px 20px;border:1px solid var(--linea);border-radius:16px;background:#fff;color:var(--tinta);font-size:1.05rem;line-height:1.45;box-shadow:0 6px 24px rgb(44 33 80/.25)}
+.aviso-medicion div{display:flex;gap:10px;margin-top:14px}
+.aviso-medicion .boton{flex:1;padding:11px 14px;font-size:1.05rem}
 .chat{position:fixed;right:18px;bottom:18px;z-index:25;width:min(400px,calc(100vw - 36px));height:min(620px,calc(100dvh - 110px));display:flex;flex-direction:column;background:#fff;border:1px solid var(--linea);border-radius:20px;overflow:hidden;box-shadow:0 12px 40px rgb(44 33 80/.28)}
 .chat header{display:flex;align-items:center;gap:12px;padding:14px 12px 14px 18px;background:var(--morado);color:#fff}
 .chat h2{font-size:1.2rem;color:#fff;letter-spacing:0;margin-right:auto}
@@ -303,4 +308,10 @@ input[type=radio],input[type=checkbox]{accent-color:var(--morado);width:20px;hei
 .chat form .boton{padding:0 18px;border-radius:10px;font-size:1.05rem}
 @media (max-width:640px){
   .chat{right:0;bottom:0;width:100%;height:min(86dvh,680px);border-radius:20px 20px 0 0}
+}
+.con-aviso .abrir-chat{visibility:hidden}
+@media (max-width:640px){
+  .abrir-chat{right:12px;bottom:12px;padding:8px 16px 8px 8px;font-size:1rem;transition:opacity .2s,visibility .2s}
+  .abrir-chat.apartado{opacity:0;visibility:hidden}
+  .aviso-medicion{left:12px;right:12px;bottom:12px}
 }

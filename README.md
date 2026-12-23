@@ -63,4 +63,13 @@ sed -i 's|https://franchute10.github.io/landing-dra-denisse/|https://NUEVO-DOMIN
 
 ## Medición
 
-No hay ninguna activa. Si se añade Google Analytics o Meta Pixel, el formulario ya les avisa de cada contacto guardado. Antes hay que actualizar la sección Cookies de `privacidad.html` y pedir consentimiento.
+Está lista y apagada. Para activarla, pon el código `G-…` de Google Analytics en `analyticsId`, dentro de `js/config.js`. Desde ese momento la web pregunta a cada visitante y solo carga Google si acepta. Cuenta visitas, aperturas del asistente (`abrir_asistente`), clics a WhatsApp (`clic_whatsapp`) y pedidos guardados (`generate_lead`), sin nombres, números ni textos.
+
+Al publicar, registra también el sitio en Google Search Console y envía `sitemap.xml`.
+
+## Antes de aceptar un cambio
+
+1. Revísalo primero en un celular de 390 px, no en la computadora. Nada debe tapar un control.
+2. Cada página dice con palabras literales qué se ofrece y en qué distritos.
+3. Un solo botón principal por pantalla: "Pedir evaluación".
+4. La medición sigue funcionando.

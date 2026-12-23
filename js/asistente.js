@@ -12,6 +12,16 @@
   var iniciado = false;
   abrir.hidden = false;
 
+  // En celular, el botón se aparta mientras se usa el control de edad o el formulario, para no taparlos
+  if ('IntersectionObserver' in window) {
+    var visibles = new Set();
+    var observador = new IntersectionObserver(function (cambios) {
+      cambios.forEach(function (c) { visibles[c.isIntersecting ? 'add' : 'delete'](c.target); });
+      abrir.classList.toggle('apartado', visibles.size > 0);
+    });
+    document.querySelectorAll('.edades, #contacto').forEach(function (el) { observador.observe(el); });
+  }
+
   function burbuja(quien, contenido) {
     var li = document.createElement('li');
     li.className = quien;

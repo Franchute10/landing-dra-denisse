@@ -10,6 +10,9 @@ window.ORTOBALANCE = {
   // Hoja de Google actual. Solo se usa mientras supabaseUrl esté vacío.
   appsScriptUrl: 'https://script.google.com/macros/s/AKfycbzO4Z5S679vMAhKZ-LHd75E_hklR4dnCIL8M2BC-Dtr3TcE6Wbv3jyMtzEpBlIcRJr-Dw/exec',
 
+  // Google Analytics, por ejemplo 'G-ABC123'. Vacío: no se mide ni se pregunta nada.
+  analyticsId: '',
+
   // Debe coincidir con la versión que aparece en privacidad.html
   versionPolitica: '2026-12'
 };

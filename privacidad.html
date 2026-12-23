@@ -72,8 +72,10 @@
     <p>El formulario debe llenarlo una persona adulta. Los datos de salud de un menor se piden en la consulta y con autorización de su madre, padre o tutor.</p>
     <h2>Tus derechos</h2>
     <p>Puedes pedir ver, corregir o eliminar tus datos, oponerte a su uso o retirar tu autorización. Escríbenos por WhatsApp al +51 902 508 768 e indica qué necesitas. Si no quedas conforme con la respuesta, puedes acudir a la Autoridad Nacional de Protección de Datos Personales, del Ministerio de Justicia y Derechos Humanos.</p>
-    <h2>Cookies</h2>
-    <p>Esta web no usa cookies de publicidad ni de medición. El mapa se descarga de OpenFreeMap, que recibe la dirección IP de tu conexión para poder enviarlo.</p>
+    <h2 id="cookies">Cookies</h2>
+    <p>Esta web no usa cookies de publicidad. Si aceptas la medición de visitas, Google Analytics guarda cookies y nos dice qué páginas se ven, desde qué ciudad aproximada y tipo de equipo, y si alguien abrió el asistente, fue a WhatsApp o envió el formulario. No le enviamos tu nombre, tu número ni lo que escribes. Si no aceptas, no se carga.</p>
+    <p><button class="enlace" type="button" id="cambiar-medicion" hidden>Cambiar mi decisión sobre la medición</button></p>
+    <p>El mapa se descarga de OpenFreeMap, que recibe la dirección IP de tu conexión para poder enviarlo.</p>
   </div></div>
 </main>
 <footer class="pie">
@@ -110,6 +112,7 @@ document.querySelectorAll('.menu a').forEach(function (a) {
 </script>
 <script src="js/config.js"></script>
 <script src="js/contactos.js"></script>
+<script src="js/medicion.js"></script>
 <script src="js/respuestas.js"></script>
 <script src="js/asistente.js"></script>
 </body>
