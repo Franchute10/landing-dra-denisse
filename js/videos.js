@@ -1,7 +1,9 @@
 // Videos cortos de la portada. Para agregar uno, copia sus archivos en videos/<nombre>/ y suma una línea aquí.
 // Solo se baja la portada; el video se descarga cuando la persona lo toca.
 window.ORTO_VIDEOS = [
-  // { carpeta: 'que-es-ofm', titulo: 'Qué es la ortopedia funcional', texto: 'Una frase que lo describa.', segundos: 30, subtitulos: true, fecha: '2026-12-23' }
+  { carpeta: 'que-es-ortopedia-funcional', titulo: 'Qué es la ortopedia funcional', texto: 'En qué se diferencia de la ortodoncia y qué tipos de aparatos usa.', segundos: 37, subtitulos: false, fecha: '2026-12-23' },
+  { carpeta: 'por-que-revisar-temprano', titulo: 'Por qué revisar la mordida temprano', texto: 'Qué se puede ver a los 6 o 7 años, y por qué revisar no siempre es tratar.', segundos: 33, subtitulos: false, fecha: '2026-12-23' },
+  { carpeta: 'no-es-solo-estetica', titulo: 'No es solo estética: importa cómo muerde', texto: 'Por qué unos dientes derechos también pueden necesitar una revisión de la mordida.', segundos: 39, subtitulos: false, fecha: '2026-12-23' }
 ];
 (function () {
   var lista = document.getElementById('videos'), videos = window.ORTO_VIDEOS;
