@@ -63,7 +63,7 @@ sed -i 's|https://franchute10.github.io/landing-dra-denisse/|https://NUEVO-DOMIN
 
 ## Medición
 
-Está lista y apagada. Para activarla, pon el código `G-…` de Google Analytics en `analyticsId`, dentro de `js/config.js`. Desde ese momento la web pregunta a cada visitante y solo carga Google si acepta. Cuenta visitas, aperturas del asistente (`abrir_asistente`), clics a WhatsApp (`clic_whatsapp`) y pedidos guardados (`generate_lead`), sin nombres, números ni textos.
+Usa el código `G-…` de Google Analytics que está en `analyticsId`, dentro de `js/config.js`. Si se deja vacío, no mide ni pregunta nada. La web pregunta a cada visitante y solo carga Google si acepta. Cuenta visitas, aperturas del asistente (`abrir_asistente`), clics a WhatsApp (`clic_whatsapp`) y pedidos guardados (`generate_lead`), sin nombres, números ni textos.
 
 Al publicar, registra también el sitio en Google Search Console y envía `sitemap.xml`.
 
