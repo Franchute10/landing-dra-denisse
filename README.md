@@ -9,11 +9,15 @@ Web estática, sin compilación ni dependencias. Para verla en tu computadora: `
 | `privacidad.html` | Política de privacidad |
 | `js/config.js` | WhatsApp y dónde se guardan los contactos |
 | `js/arco.js` | Dibujo de los dientes según la edad |
-| `js/formulario.js` | Validación, guardado y paso a WhatsApp |
+| `js/contactos.js` | Guardado de contactos y pedidos de cita |
+| `js/formulario.js` | Formulario de evaluación |
+| `js/respuestas.js` | Lo que contesta el asistente. Se edita sin tocar código |
+| `js/asistente.js` | Asistente automático: dudas generales y pedidos de cita |
+| `js/mapa.js` | Mapa con los colores de la marca (MapLibre y OpenFreeMap, sin clave) |
 
 ## Dónde se guardan los contactos
 
-Con `supabaseUrl` y `supabaseClave` puestos en `js/config.js`, el formulario guarda en el sistema interno. Mientras estén vacíos, usa el Apps Script de Google Sheets.
+Con `supabaseUrl` y `supabaseClave` puestos en `js/config.js`, el formulario guarda en el sistema interno. Mientras estén vacíos, usa el Apps Script de Google Sheets y el asistente no muestra horarios: toma el pedido y sigue por WhatsApp.
 
 La página dice "Recibimos tu pedido" solo si la respuesta es `{"ok": true}`. En el Apps Script también se acepta `{"result": "success"}`. Con cualquier otra respuesta, pide enviar los datos por WhatsApp. Para que el Apps Script confirme, `doPost` debe terminar así:
 
@@ -21,6 +25,10 @@ La página dice "Recibimos tu pedido" solo si la respuesta es `{"ok": true}`. En
 return ContentService.createTextOutput(JSON.stringify({ ok: true }))
   .setMimeType(ContentService.MimeType.JSON);
 ```
+
+## Asistente
+
+Es automático y responde con textos fijos, sin inteligencia artificial, para que nunca invente un diagnóstico, un precio o un horario. Con el sistema interno conectado ofrece los horarios libres y los aparta "por confirmar".
 
 ## Al cambiar de dominio
 

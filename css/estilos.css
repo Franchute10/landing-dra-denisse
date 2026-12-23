@@ -180,8 +180,6 @@ input[type=radio],input[type=checkbox]{accent-color:var(--morado);width:20px;hei
 .pie li+li{margin-top:8px}
 .pie p{max-width:40ch;margin-top:8px}
 
-.wa{position:fixed;right:18px;bottom:18px;z-index:15;width:58px;height:58px;border-radius:50%;background:#1C7D4E;display:grid;place-items:center;box-shadow:0 3px 10px rgb(44 33 80/.35)}
-.wa svg{width:30px;height:30px;fill:#fff}
 
 @media (max-width:980px){
   .enlaces{display:none}
@@ -211,4 +209,33 @@ input[type=radio],input[type=checkbox]{accent-color:var(--morado);width:20px;hei
   html{scroll-behavior:auto}
   .diente,.diente path{transition:none}
   .diente g{animation:none}
+}
+
+/* Mapa */
+.mapa{height:clamp(340px,46vw,500px);margin-top:44px;border-radius:20px;overflow:hidden;background:var(--bruma)}
+.mapa .maplibregl-ctrl-attrib{font:.8rem/1.4 var(--cuerpo)}
+.pin{display:flex;align-items:center;gap:8px;border:3px solid var(--morado);border-radius:999px 999px 999px 4px;background:#fff;padding:5px 15px 5px 6px;font:600 1.1rem/1 var(--titulos);color:var(--tinta);cursor:pointer}
+.pin img{width:30px;height:30px}
+.enlace{background:none;border:0;padding:0;margin-right:22px;font:inherit;color:var(--morado);text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+
+/* Asistente */
+.abrir-chat{position:fixed;right:18px;bottom:18px;z-index:15;display:flex;align-items:center;gap:10px;border:0;border-radius:999px 999px 6px 999px;background:var(--tinta);color:#fff;padding:12px 20px 12px 12px;font:600 1.1rem/1 var(--titulos);cursor:pointer;box-shadow:0 3px 12px rgb(44 33 80/.35)}
+.abrir-chat img{width:34px;height:34px;padding:4px;border-radius:50%;background:#fff}
+.chat{position:fixed;right:18px;bottom:18px;z-index:25;width:min(400px,calc(100vw - 36px));height:min(620px,calc(100dvh - 110px));display:flex;flex-direction:column;background:#fff;border:1px solid var(--linea);border-radius:20px;overflow:hidden;box-shadow:0 12px 40px rgb(44 33 80/.28)}
+.chat header{display:flex;align-items:center;gap:12px;padding:14px 12px 14px 18px;background:var(--morado);color:#fff}
+.chat h2{font-size:1.2rem;color:#fff;letter-spacing:0;margin-right:auto}
+.chat header button{border:0;background:none;color:#fff;font:600 1rem/1 var(--titulos);padding:12px;cursor:pointer}
+.chat header button:focus-visible{outline-color:#fff}
+.chat-mensajes{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;font-size:1.05rem;line-height:1.45}
+.chat-mensajes>li{max-width:86%;overflow-wrap:anywhere}
+.chat .bot{align-self:flex-start;background:var(--bruma);color:var(--tinta);padding:11px 15px;border-radius:4px 16px 16px 16px}
+.chat .yo{align-self:flex-end;background:var(--morado);color:#fff;padding:11px 15px;border-radius:16px 16px 4px 16px}
+.chat .chat-opciones{max-width:100%;display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chat-opciones>*{border:1.5px solid var(--morado);border-radius:999px;background:#fff;color:var(--morado);padding:10px 15px;font:600 1rem/1.2 var(--titulos);text-align:left;text-decoration:none;cursor:pointer}
+.chat-opciones>*:hover{background:var(--bruma)}
+.chat form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--linea)}
+.chat form input{flex:1;min-width:0;height:48px;padding:0 14px;border:1.5px solid #8A7DB0;border-radius:10px;font:inherit;font-size:1.05rem;color:var(--tinta)}
+.chat form .boton{padding:0 18px;border-radius:10px;font-size:1.05rem}
+@media (max-width:640px){
+  .chat{right:0;bottom:0;width:100%;height:min(86dvh,680px);border-radius:20px 20px 0 0}
 }
