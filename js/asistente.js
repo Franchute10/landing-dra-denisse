@@ -173,6 +173,7 @@
 
   function pedirNombre() {
     preguntar('¿Cuál es tu nombre?', function (r) {
+      if (r.length < 2) return bot('Escribe tu nombre, con dos letras o más.');
       cita.nombre = r.slice(0, 100);
       preguntar('¿A qué número de WhatsApp te escribimos?', function (r) {
         if (!C.celular(r)) return bot('Escribe un celular peruano de 9 dígitos que empiece con 9.');

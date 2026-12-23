@@ -23,7 +23,7 @@
 
   function revisar() {
     var malos = [
-      error('nombre', form.nombre.value.trim() ? '' : 'Escribe tu nombre.'),
+      error('nombre', form.nombre.value.trim().length > 1 ? '' : 'Escribe tu nombre, con dos letras o más.'),
       error('telefono', C.celular(form.telefono.value) ? '' : 'Escribe un celular peruano de 9 dígitos que empiece con 9.'),
       error('edad', !paraNino() || form.edad.value ? '' : 'Elige la edad.'),
       error('sede', form.sede.value ? '' : 'Elige dónde prefieres la cita.'),
