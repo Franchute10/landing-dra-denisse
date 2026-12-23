@@ -53,6 +53,22 @@
     });
   });
 
+  // Listas que entran en fila. Solo se preparan las que aún no se ven, para que nada parpadee.
+  if (!quieto && 'IntersectionObserver' in window) {
+    var filas = new IntersectionObserver(function (e) {
+      e.forEach(function (x) {
+        if (!x.isIntersecting) return;
+        x.target.classList.add('a-la-vista');
+        filas.unobserve(x.target);
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    document.querySelectorAll('.pasos, .funcion dl, .videos').forEach(function (f) {
+      if (f.getBoundingClientRect().top < innerHeight) return;
+      f.classList.add('en-fila');
+      filas.observe(f);
+    });
+  }
+
   // Hueso y dientes: el dibujo se anima cuando entra en pantalla
   var dibujos = document.querySelectorAll('.comparar');
   if (dibujos.length && !quieto) {

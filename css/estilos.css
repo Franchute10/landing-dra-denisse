@@ -1,6 +1,9 @@
 /* OrtoBalance. Colores tomados del logo. */
 @font-face{font-family:"Gabarito";src:url(../fonts/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:"Atkinson Hyperlegible Next";src:url(../fonts/atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap}
+/* Letras del sistema con las mismas medidas, para que el texto no salte al llegar las propias */
+@font-face{font-family:"Gabarito previa";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Roboto Bold");size-adjust:92%;ascent-override:102%;descent-override:28%;line-gap-override:0%;font-weight:400 900}
+@font-face{font-family:"Atkinson previa";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto");size-adjust:98%;ascent-override:100%;descent-override:33%;line-gap-override:0%}
 
 :root{
   --morado:#46307F;
@@ -12,8 +15,8 @@
   --verde:#2F7A60;
   --texto:#4A4263;
   --linea:#D6CEEB;
-  --titulos:"Gabarito",system-ui,sans-serif;
-  --cuerpo:"Atkinson Hyperlegible Next",system-ui,sans-serif;
+  --titulos:"Gabarito","Gabarito previa",system-ui,sans-serif;
+  --cuerpo:"Atkinson Hyperlegible Next","Atkinson previa",system-ui,sans-serif;
   --margen:clamp(20px,5vw,72px);
   --aire:clamp(64px,9vw,128px);
 }
@@ -234,8 +237,6 @@ input[type=radio],input[type=checkbox]{accent-color:var(--morado);width:20px;hei
 .preguntas details{interpolate-size:allow-keywords}
 .preguntas details::details-content{height:0;overflow:clip;transition:height .3s ease,content-visibility .3s allow-discrete}
 .preguntas details[open]::details-content{height:auto}
-.boton{transition:background .2s,transform .15s}
-.boton:active{transform:scale(.97)}
 
 @media (max-width:1100px){
   .enlaces{display:none}
@@ -309,9 +310,44 @@ input[type=radio],input[type=checkbox]{accent-color:var(--morado);width:20px;hei
 @media (max-width:640px){
   .chat{right:0;bottom:0;width:100%;height:min(86dvh,680px);border-radius:20px 20px 0 0}
 }
-.con-aviso .abrir-chat{visibility:hidden}
+@media (max-width:1000px){.con-aviso .abrir-chat{visibility:hidden}}
 @media (max-width:640px){
   .abrir-chat{right:12px;bottom:12px;padding:8px 16px 8px 8px;font-size:1rem;transition:opacity .2s,visibility .2s}
   .abrir-chat.apartado{opacity:0;visibility:hidden}
   .aviso-medicion{left:12px;right:12px;bottom:12px}
 }
+
+/* Movimiento. Entradas de 200 a 500 ms con una sola curva; lo que responde a un toque lo hace al instante. */
+:root{--entrada:cubic-bezier(.22,1,.36,1)}
+.boton,.chat-opciones>*,.video{transition:background .2s,transform .2s var(--entrada)}
+.boton:active,.abrir-chat:active,.chat-opciones>*:active,.video:active{transform:scale(.96);transition-duration:80ms}
+@media (prefers-reduced-motion:no-preference){
+  /* Ventanas: se pasan un poco y vuelven */
+  .chat,.aviso-medicion,.resultado{animation:asoma .38s var(--entrada)}
+  .chat{transform-origin:100% 100%}
+  /* Su contenido sigue 8 px más y se asienta */
+  .chat-mensajes>li{animation:asienta .2s var(--entrada) backwards}
+  .chat-mensajes>li:first-child{animation-delay:.16s}
+  .resultado>*{animation:asienta .2s var(--entrada) .2s backwards}
+  .preguntas details[open] p{animation:asienta .2s var(--entrada) .14s backwards}
+  .menu[open] nav{animation:baja .3s var(--entrada)}
+  /* En fila, 60 ms entre uno y otro */
+  .menu[open] nav a,.chat-opciones>*,.en-fila.a-la-vista>*{animation:asienta .3s var(--entrada) calc(var(--n,0)*60ms) backwards}
+  .en-fila:not(.a-la-vista)>*{opacity:0}
+  .en-fila.a-la-vista>*{--sube:24px;animation-duration:.5s}
+  :is(.menu nav,.chat-opciones,.en-fila)>:nth-child(2){--n:1}
+  :is(.menu nav,.chat-opciones,.en-fila)>:nth-child(3){--n:2}
+  :is(.menu nav,.chat-opciones,.en-fila)>:nth-child(4){--n:3}
+  :is(.menu nav,.chat-opciones,.en-fila)>:nth-child(5){--n:4}
+  :is(.menu nav,.chat-opciones,.en-fila)>:nth-child(n+6){--n:5}
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:640px){
+  .chat{animation-name:sube}
+}
+@media (prefers-reduced-motion:reduce){
+  .boton,.abrir-chat,.chat-opciones>*,.video{transition:none}
+}
+@keyframes asoma{0%{opacity:0;transform:scale(.92)}55%{opacity:1;transform:scale(1.04)}100%{transform:none}}
+@keyframes sube{from{transform:translateY(60px);opacity:0}}
+@keyframes baja{from{transform:translateY(-12px);opacity:0}}
+@keyframes asienta{from{transform:translateY(var(--sube,8px));opacity:0}}
