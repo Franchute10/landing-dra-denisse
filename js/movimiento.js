@@ -91,8 +91,82 @@
     });
   }
 
+  // Titulares: cada palabra sube desde su línea la primera vez que se ve
+  if (!quieto && 'IntersectionObserver' in window) {
+    var titulos = new IntersectionObserver(function (e) {
+      e.forEach(function (x) {
+        if (!x.isIntersecting) return;
+        x.target.classList.remove('espera');
+        x.target.classList.add('sube');
+        titulos.unobserve(x.target);
+      });
+    }, { rootMargin: '0px 0px -14% 0px' });
+    document.querySelectorAll('.seccion:not(#contenido) h2').forEach(function (t) {
+      if (t.getBoundingClientRect().top < innerHeight) return;
+      var palabras = t.textContent.trim().split(/\s+/);
+      t.textContent = '';
+      palabras.forEach(function (w, n) {
+        var caja = document.createElement('span'), dentro = document.createElement('span');
+        caja.className = 'pal';
+        dentro.style.setProperty('--n', n);
+        dentro.textContent = w;
+        caja.append(dentro);
+        t.append(n ? ' ' : '', caja);
+      });
+      t.classList.add('espera');
+      titulos.observe(t);
+    });
+  }
+
+  // Avance: cada bloque recibe en --v cuánto se recorrió (0 a 1) y el CSS decide qué hacer con eso
+  if (!quieto) {
+    var alto = innerHeight, bloques = [];
+    var entra = function (r) { return (alto - r.top) / (alto * 0.75); };
+    var cruza = function (r) { return (alto - r.top) / (alto + r.height); };
+    [['.portada', function (r) { return -r.top / (r.height * 0.6); }], ['.que-es', entra], ['.familias', entra], ['.pedir', entra],
+      ['.marco', cruza], ['.videos', cruza], ['.firma', function (r) { return (alto - r.top) / (r.height * 1.1); }]].forEach(function (b) {
+      document.querySelectorAll(b[0]).forEach(function (el) { bloques.push({ el: el, medir: b[1], v: -1 }); });
+    });
+
+    var frase = document.getElementById('frase'), palabras = [], figuras = [];
+    if (frase) {
+      document.documentElement.classList.add('con-avance');
+      palabras = [].slice.call(frase.querySelectorAll('.parte span'));
+      figuras = [].slice.call(frase.querySelectorAll('figure'));
+      figuras.forEach(function (f) { f.classList.add('antes'); });
+    }
+    var mitad = frase ? frase.querySelector('.parte').children.length : 0;
+
+    var pendiente = false;
+    var avanzar = function () {
+      pendiente = false;
+      // Primero se mide todo y después se escribe, para no forzar cálculos repetidos
+      var medidas = bloques.map(function (b) { return b.el.getBoundingClientRect(); });
+      var f = frase && frase.getBoundingClientRect();
+      bloques.forEach(function (b, i) {
+        var r = medidas[i];
+        if (r.bottom < -alto || r.top > alto * 2) return;
+        var v = Math.max(0, Math.min(1, b.medir(r))).toFixed(3);
+        if (v !== b.v) b.el.style.setProperty('--v', b.v = v);
+      });
+      if (f && f.top < alto && f.bottom > -alto) {
+        var leidas = Math.round((alto * 0.35 - f.top) / (f.height - alto * 0.8) * palabras.length);
+        palabras.forEach(function (p, i) { p.classList.toggle('leida', i < leidas); });
+        figuras.forEach(function (g, i) {
+          var suya = i ? leidas > mitad + 1 : leidas > 2;
+          g.classList.toggle('antes', !suya);
+          g.classList.toggle('turno', suya);
+        });
+      }
+    };
+    var pedir = function () { if (!pendiente) { pendiente = true; requestAnimationFrame(avanzar); } };
+    addEventListener('scroll', pedir, { passive: true });
+    addEventListener('resize', function () { alto = innerHeight; pedir(); });
+    avanzar();
+  }
+
   // Hueso y dientes: el dibujo se anima cuando entra en pantalla
-  var dibujos = document.querySelectorAll('.comparar');
+  var dibujos = document.querySelectorAll('.lado .comparar');
   if (dibujos.length && !quieto) {
     var ver = new IntersectionObserver(function (e) {
       e.forEach(function (x) { x.target.classList.toggle('antes', !x.isIntersecting); });
