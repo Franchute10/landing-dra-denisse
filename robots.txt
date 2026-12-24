@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://franchute10.github.io/landing-dra-denisse/sitemap.xml

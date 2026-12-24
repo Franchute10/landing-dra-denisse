@@ -1,0 +1,21 @@
+{
+  "name": "OrtoBalance",
+  "short_name": "OrtoBalance",
+  "lang": "es-PE",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#46307F",
+  "icons": [
+    {
+      "src": "img/icono-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
