@@ -41,6 +41,28 @@
     cerca.observe(senales);
   }
 
+  // Portada: botón para detener el aro, y los dientes acompañan un poco al puntero
+  var escena = document.getElementById('escena');
+  if (escena && !quieto) {
+    var pausa = document.createElement('button');
+    pausa.type = 'button';
+    pausa.className = 'pausa';
+    pausa.setAttribute('aria-label', 'Pausar la animación');
+    pausa.addEventListener('click', function () {
+      var detenida = escena.classList.toggle('en-pausa');
+      pausa.setAttribute('aria-label', detenida ? 'Reanudar la animación' : 'Pausar la animación');
+    });
+    escena.append(pausa);
+    if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      var portada = escena.closest('section');
+      portada.addEventListener('pointermove', function (e) {
+        if (escena.classList.contains('en-pausa')) return;
+        escena.style.setProperty('--px', (e.clientX / innerWidth * 2 - 1).toFixed(2));
+        escena.style.setProperty('--py', (e.clientY / innerHeight * 2 - 1).toFixed(2));
+      });
+    }
+  }
+
   // Páginas de un solo tema: la misma boca, detenida en su caso
   document.querySelectorAll('[data-caso]').forEach(function (caja) {
     if (!window.WebGLRenderingContext || ahorro) return;
