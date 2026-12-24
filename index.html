@@ -58,12 +58,21 @@
       <h1>Ortopedia maxilar para niños, mientras todavía crecen</h1>
       <p class="bajada">La Dra. Denisse Zagaceta evalúa cómo crecen los maxilares y te dice si conviene tratar ahora, esperar o solo controlar.</p>
       <div class="acciones">
-        <a class="boton" id="pedir-edad" href="#contacto">Pedir evaluación</a>
+        <a class="boton" href="#contacto">Pedir evaluación</a>
         <a class="enlace" href="#senales">Ver señales</a>
       </div>
       <p class="otros">También atiende <a href="ortodoncia-surco-miraflores.html">ortodoncia</a> y <a href="estetica-dental-lima.html">estética dental</a>, en Surco y Miraflores.</p>
     </div>
-    <div class="edades">
+    <figure class="retrato">
+      <img src="img/dra-denisse-portada-800.webp" srcset="img/dra-denisse-portada-480.webp 480w, img/dra-denisse-portada-800.webp 800w, img/dra-denisse-portada-1200.webp 1200w" sizes="(max-width:640px) 88vw, (max-width:1100px) 480px, 500px" alt="Dra. Denisse Zagaceta, con bata blanca y los brazos cruzados, sonríe a la cámara" width="1200" height="1500" fetchpriority="high">
+      <figcaption><strong>Dra. Denisse Zagaceta</strong>Cirujano dentista, COP 23931. Más de 20 años de experiencia.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="seccion por-edad" id="por-edad">
+  <div class="ancho edades">
+    <div class="dibujo">
       <figure>
         <svg class="arco" id="arco" viewBox="-35 -5 70 52" role="img" aria-label="Dientes de arriba, vistos desde abajo, a la edad elegida">
           <path class="paladar" id="paladar"/><path class="sutura" id="sutura"/><g id="dientes"></g>
@@ -71,6 +80,9 @@
         <output class="lectura" id="lectura" for="edad-arco">8 años</output>
       </figure>
       <ul class="leyenda"><li>De leche</li><li class="n">Sale a esta edad</li><li class="p">Permanente</li></ul>
+    </div>
+    <div>
+      <h2>Cómo cambia su boca de los 4 a los 14 años</h2>
       <div class="control">
         <label for="edad-arco">Mueve la edad de tu hijo</label>
         <input type="range" id="edad-arco" min="4" max="14" value="8" step="1" aria-describedby="nota-edad">
@@ -78,6 +90,7 @@
         <p class="nota-edad" id="nota-edad" aria-live="polite"></p>
         <p class="letra-chica">Edades promedio de los dientes de arriba. Cada niño lleva su propio ritmo.</p>
       </div>
+      <a class="boton" id="pedir-edad" href="#contacto">Pedir evaluación a esta edad</a>
     </div>
   </div>
 </section>
@@ -132,7 +145,7 @@
 
 <section class="seccion doctora" id="doctora">
   <div class="ancho par">
-    <img src="img/dra-denisse-zagaceta-960.webp" srcset="img/dra-denisse-zagaceta-480.webp 480w, img/dra-denisse-zagaceta-960.webp 960w" sizes="(max-width:640px) 320px, 410px" alt="Dra. Denisse Zagaceta" width="960" height="1200" loading="lazy">
+    <img src="img/dra-denisse-cerca-860.webp" srcset="img/dra-denisse-cerca-480.webp 480w, img/dra-denisse-cerca-860.webp 860w" sizes="(max-width:640px) 320px, 410px" alt="Retrato de cerca de la Dra. Denisse Zagaceta" width="860" height="1075" loading="lazy">
     <div>
       <h2>Dra. Denisse Zagaceta</h2>
       <p>Denisse es cirujano dentista y tiene más de 20 años de experiencia. Se dedica a la ortodoncia y la estética dental, y se certificó en ortopedia funcional de los maxilares para acompañar a los niños mientras crecen.</p>
@@ -192,6 +205,8 @@
     <div>
       <h2>Pide una evaluación</h2>
       <p class="entrada">Deja tus datos y te escribimos por WhatsApp para acordar la cita. No hace falta que nos cuentes el nombre de tu hijo ni su historia por aquí.</p>
+      <p class="quien"><img src="img/dra-denisse-rostro-160.webp" alt="" width="72" height="72" loading="lazy"><span><strong>Te atiende la Dra. Denisse Zagaceta</strong>Hace la evaluación y lleva cada control.</span></p>
+      <p class="directo">¿Prefieres escribirnos ya? <a href="https://wa.me/51902508768?text=Hola%2C%20OrtoBalance.%20Quisiera%20informaci%C3%B3n%20sobre%20una%20evaluaci%C3%B3n.">Escríbenos por WhatsApp</a></p>
     </div>
     <div>
       <form id="form-evaluacion" novalidate>

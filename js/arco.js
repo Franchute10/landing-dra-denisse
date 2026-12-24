@@ -151,8 +151,12 @@
   }
   var conexion = navigator.connection || {};
   if (window.WebGLRenderingContext && !conexion.saveData) {
-    var esperar = window.requestIdleCallback || function (f) { setTimeout(f, 300); };
-    if (document.readyState === 'complete') esperar(subirA3D);
-    else addEventListener('load', function () { esperar(subirA3D); });
+    // Se arma al acercarse a la sección, para que la foto de la portada cargue sola
+    if ('IntersectionObserver' in window) {
+      var ojo = new IntersectionObserver(function (e) {
+        if (e[e.length - 1].isIntersecting) { ojo.disconnect(); subirA3D(); }
+      }, { rootMargin: '200px' });
+      ojo.observe(svg);
+    } else addEventListener('load', subirA3D);
   }
 })();

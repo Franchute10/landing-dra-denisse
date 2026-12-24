@@ -60,13 +60,22 @@ h3{font-size:1.45rem;line-height:1.2;font-weight:600}
 .cabecera .boton{padding:11px 20px;font-size:1.05rem}
 .menu{display:none}
 
-/* Portada: el arco dental por edad */
+/* Portada: la foto de Denisse */
 .portada{background:var(--bruma);overflow:hidden}
 .portada .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(40px,5vw,72px)}
 .portada .bajada{font-size:1.28rem;line-height:1.5;margin-top:26px;max-width:34ch}
 .portada .otros{margin-top:20px;font-size:1.05rem;max-width:46ch}
 .portada .acciones .enlace{margin:0;padding:12px 10px;font:600 1.125rem/1.2 var(--titulos)}
 .portada .acciones{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:34px}
+.retrato{justify-self:end;width:100%;max-width:500px}
+.retrato img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:250px 250px 16px 16px}
+.retrato figcaption{margin-top:14px;font-size:1.05rem;line-height:1.4}
+.retrato strong,.quien strong{display:block;font:600 1.2rem/1.3 var(--titulos);color:var(--tinta)}
+
+/* El arco dental por edad */
+.por-edad{padding-bottom:0}
+.edades{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.edades .boton{margin-top:22px}
 .edades figure{position:relative}
 .lienzo{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
 .con-3d .lienzo{opacity:1;pointer-events:auto;touch-action:pan-y;cursor:grab;transition:opacity .5s}
@@ -92,7 +101,7 @@ h3{font-size:1.45rem;line-height:1.2;font-weight:600}
 .leyenda .p::before{background:var(--lila);border-color:var(--morado)}
 .leyenda .n::before{background:var(--coral);border-color:var(--coral-oscuro)}
 .control{margin-top:22px}
-.control label{display:block;font:600 1.2rem/1.3 var(--titulos);color:var(--tinta);text-align:center}
+.control label{display:block;font:600 1.2rem/1.3 var(--titulos);color:var(--tinta)}
 .control input{display:block;width:100%;height:36px;margin:8px 0 0;accent-color:var(--morado);cursor:pointer}
 .marcas{display:flex;justify-content:space-between;font-size:1rem;padding-inline:2px}
 .nota-edad{min-height:6.4em;margin-top:14px;color:var(--tinta)}
@@ -152,6 +161,9 @@ h3{font-size:1.45rem;line-height:1.2;font-weight:600}
 /* Formulario */
 .pedir{background:var(--bruma)}
 .pedir .par{display:grid;grid-template-columns:5fr 6fr;gap:clamp(36px,6vw,96px);align-items:start}
+.quien{display:flex;align-items:center;gap:16px;margin-top:28px;line-height:1.4}
+.quien img{width:72px;height:72px;border-radius:50%;flex:none}
+.directo{margin-top:22px}
 .pedir form,.resultado{background:#fff;border-radius:20px;padding:clamp(24px,4vw,44px)}
 .campo{margin-bottom:22px}
 .campo>label:not(.consiento),.campo>legend{display:block;font-weight:700;color:var(--tinta);margin-bottom:7px}
@@ -226,6 +238,7 @@ input[type=radio],input[type=checkbox]{accent-color:var(--morado);width:20px;hei
 .migas li+li::before{content:"/";margin-right:8px;color:var(--lila)}
 .lado .llamado{margin-top:22px;border-top:4px solid var(--coral);padding-top:18px}
 .lado .llamado p{margin:6px 0 16px}
+.lado .llamado .quien{margin:0 0 18px;font-size:1.05rem}
 .fuentes{margin-top:44px;padding-top:20px;border-top:1px solid var(--linea);font-size:1rem}
 .senales li .mas{display:inline-block;margin-top:12px}
 .comparar{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px;max-width:460px}
@@ -246,9 +259,10 @@ input[type=radio],input[type=checkbox]{accent-color:var(--morado);width:20px;hei
   .menu nav{position:absolute;right:0;top:calc(100% + 14px);width:270px;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:10px 20px}
   .menu nav a{display:block;padding:12px 0;color:var(--tinta);text-decoration:none}
   .cabecera .ancho{gap:18px}
-  .portada .ancho,.que-es .par,.familias .par,.preguntas .par,.pedir .par{grid-template-columns:minmax(0,1fr)}
+  .portada .ancho,.edades,.que-es .par,.familias .par,.preguntas .par,.pedir .par{grid-template-columns:minmax(0,1fr)}
   .senales ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .portada .bajada{max-width:46ch}
+  .retrato{justify-self:start;max-width:480px}
 }
 @media (max-width:640px){
   body{font-size:1.0625rem}
