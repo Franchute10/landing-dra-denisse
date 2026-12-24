@@ -22,8 +22,8 @@
 }
 
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--texto);font:400 1.125rem/1.6 var(--cuerpo)}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;background:#E6DCFA;color:var(--texto);font:400 1.125rem/1.6 var(--cuerpo)}
 h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote,fieldset{margin:0;padding:0}
 ul,ol{list-style:none}
 fieldset{border:0;min-width:0}
@@ -49,7 +49,7 @@ h3{font-size:1.45rem;line-height:1.2;font-weight:600}
 .boton[disabled]{opacity:.65;cursor:progress}
 
 /* Cabecera */
-.cabecera{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--linea)}
+.cabecera{position:sticky;top:0;z-index:20;background:#F7F3FF}
 .cabecera .ancho{display:flex;align-items:center;gap:32px;min-height:72px}
 .logo{display:flex;align-items:center;gap:10px;margin-right:auto;font:600 1.55rem/1 var(--titulos);color:var(--morado);text-decoration:none}
 .logo img{width:40px;height:40px}
@@ -61,7 +61,7 @@ h3{font-size:1.45rem;line-height:1.2;font-weight:600}
 .menu{display:none}
 
 /* Portada: la foto de Denisse */
-.portada{background:var(--bruma);overflow:hidden}
+.portada{background:#D9CFF5;overflow:hidden}
 .portada .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(40px,5vw,72px)}
 .portada .bajada{font-size:1.28rem;line-height:1.5;margin-top:26px;max-width:34ch}
 .portada .otros{margin-top:20px;font-size:1.05rem;max-width:46ch}
@@ -73,7 +73,7 @@ h3{font-size:1.45rem;line-height:1.2;font-weight:600}
 .escena>*{position:absolute;inset:0;width:100%;height:100%}
 .escena .aro{transform-origin:49.93% 49.8%}
 .flotan i{position:absolute;background-image:url(../img/portada-dientes.webp);background-repeat:no-repeat;translate:calc(var(--px,0)*var(--z)*1px) calc(var(--py,0)*var(--z)*1px);transition:translate .5s var(--entrada)}
-.escena::before{content:"";position:absolute;inset:21%;border-radius:50%;background:#D0C7EC;z-index:1}
+.escena::before{content:"";position:absolute;inset:21%;border-radius:50%;background:#AF9BE6;z-index:1}
 .escena .persona{z-index:2}
 .escena .pausa{inset:1% 5% auto auto;width:44px;height:44px;z-index:3;border:0;border-radius:50%;background:#fff;color:var(--morado);cursor:pointer;display:grid;place-items:center}
 .pausa::before{content:"";width:12px;height:14px;border:solid currentColor;border-width:0 4px;box-sizing:border-box}
@@ -82,7 +82,6 @@ h3{font-size:1.45rem;line-height:1.2;font-weight:600}
 .retrato strong,.quien strong{display:block;font:600 1.2rem/1.3 var(--titulos);color:var(--tinta)}
 
 /* El arco dental por edad */
-.por-edad{padding-bottom:0}
 .edades{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
 .edades .boton{margin-top:22px}
 .edades figure{position:relative}
@@ -123,11 +122,13 @@ h3{font-size:1.45rem;line-height:1.2;font-weight:600}
 .sup{fill:#fff;stroke:var(--morado);stroke-width:2.5;stroke-linejoin:round}
 .inf{fill:var(--coral);stroke:var(--coral-oscuro);stroke-width:2.5;stroke-linejoin:round}
 .guia{stroke:var(--morado);stroke-width:2;stroke-dasharray:4 5}
-.tambien{margin-top:56px;padding-top:28px;border-top:1px solid var(--linea);max-width:74ch}
+.tambien{margin-top:56px;padding-top:28px;border-top:2px solid #EDB3A9;max-width:74ch}
 
 /* Qué es */
-.que-es{background:var(--morado);color:#E9E3F8}
-.que-es{padding-bottom:var(--aire);--v:1;clip-path:inset(0 calc((1 - var(--v))*var(--cierre,20%)) 0 round calc((1 - var(--v))*30vw) calc((1 - var(--v))*30vw) 0 0)}
+.que-es{color:#E9E3F8}
+.que-es{--letra:#E9E3F8;padding-bottom:calc(var(--aire) + var(--monta,90px))}
+.que-es::before,.funcion::before{content:"";position:absolute;inset:0;background:var(--morado);clip-path:inset(0 calc((1 - var(--v))*var(--cierre,9%)) 0 round calc((1 - var(--v))*30vw) calc((1 - var(--v))*30vw) 0 0)}
+.que-es>*,.funcion>*{position:relative}
 .frase .ancho{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(28px,4vw,72px);align-items:center;padding-block:var(--aire)}
 .frase h2{color:#fff;font-size:clamp(2.5rem,7.4vw,6.8rem);line-height:.96}
 .frase .parte{display:block}
@@ -145,40 +146,73 @@ h3{font-size:1.45rem;line-height:1.2;font-weight:600}
 .con-avance .comparar figure:not(.turno){opacity:.35}
 
 /* Bordes curvos entre secciones, como la sonrisa del logo */
-.portada{--v:0;border-radius:0 0 50% 50%/0 0 calc(var(--v)*110px) calc(var(--v)*110px)}
-.familias,.pedir{--v:1;--fin:0px;border-radius:50%/calc((1 - var(--v))*150px) calc((1 - var(--v))*150px) var(--fin) var(--fin)}
-.familias{--fin:clamp(28px,6vw,90px)}
+main>section{position:relative}
+main>.seccion:not(.portada),.que-es,.doctora{--v:1;--monta:clamp(50px,9vw,130px);margin-top:calc(var(--monta)*-1);background:var(--fondo);color:var(--letra,var(--texto))}
+main>.seccion:not(.portada){padding-top:calc(var(--aire) + var(--monta)*.8);padding-bottom:calc(var(--aire) + var(--monta))}
+main>:is(.seccion:not(.portada),.doctora){border-radius:50% 50% 0 0/calc((1 - var(--v))*var(--monta)) calc((1 - var(--v))*var(--monta)) 0 0}
+.portada .ancho{padding-bottom:calc(clamp(40px,5vw,72px) + clamp(50px,9vw,130px))}
+
+/* Un color por sección: ninguna queda en blanco */
+.por-edad{--fondo:#C9E6DA}
+.senales{--fondo:#FBD3CB}
+.que-es{--fondo:#FBD3CB}
+.evaluacion{--fondo:#D9CFF5}
+.funcion{--fondo:#D9CFF5;--letra:#E6DFF7}
+.doctora{--fondo:var(--verde);--letra:#fff}
+.familias{--fondo:var(--coral);--letra:var(--tinta)}
+#consultorios{--fondo:#FFE1A8}
+.preguntas{--fondo:#C9E6DA}
+.pedir{--fondo:var(--morado);--letra:#E9E3F8}
+.funcion :is(h2,h3),.doctora h3,.pedir .par>div:first-child :is(h2,strong,a){color:#fff}
+/* La sección oscura entra como una cúpula angosta que se ensancha */
+main>.funcion:not(.portada){border-radius:0}
+.funcion::before{background:var(--tinta);clip-path:inset(0 calc((1 - var(--v))*34%) 0 round calc((1 - var(--v))*34vw) calc((1 - var(--v))*34vw) 0 0)}
 
 /* Palabras que suben desde su propia línea */
 .pal{display:inline-block;overflow:clip;padding:.06em .04em .16em;margin:-.06em -.04em -.16em;vertical-align:bottom}
 .pal>span{display:inline-block}
 
-.evaluacion{padding-bottom:0}
 .evaluacion .par{display:grid;grid-template-columns:7fr 6fr;gap:clamp(32px,6vw,104px);align-items:center}
-.evaluacion img,.doctora img,.texto .foto img{width:100%;height:auto;object-fit:cover;border-radius:20px;background:var(--bruma)}
+.evaluacion img,.texto .foto img{width:100%;height:auto;object-fit:cover;border-radius:20px;background:var(--bruma)}
 /* Las fotos salen hasta el borde de la pantalla y se mueven dentro de su marco */
 .marco{overflow:hidden;border-radius:0 32px 32px 0;margin-left:calc((min(100vw,1240px) - 100vw)/2 - var(--margen));--v:.5}
-.doctora .marco{border-radius:32px 0 0 32px;margin:0 calc((min(100vw,1240px) - 100vw)/2 - var(--margen)) 0 0;order:2}
-.marco img{height:min(82vh,820px)!important;border-radius:0!important;transform:scale(1.16) translateY(calc((var(--v) - .5)*11%))}
+.marco img{height:min(82vh,820px)!important;border-radius:0!important;transform:scale(calc(1.7 - var(--v)*.68))}
 .texto .foto{margin-top:28px}
 .texto .foto img{aspect-ratio:16/10}
 .pasos{counter-reset:p;display:grid;gap:34px;margin-top:44px}
 .pasos li{counter-increment:p;display:grid;grid-template-columns:clamp(58px,7vw,104px) minmax(0,1fr);column-gap:14px}
-.pasos li::before{content:counter(p);grid-row:1/3;font:700 clamp(4rem,7.4vw,6.6rem)/.78 var(--titulos);letter-spacing:-.05em;color:var(--lila)}
-.pasos li:nth-child(2)::before{color:var(--coral)}
+.pasos li::before{transition:transform .6s var(--entrada);content:counter(p);grid-row:1/3;font:700 clamp(4rem,7.4vw,6.6rem)/.78 var(--titulos);letter-spacing:-.05em;color:var(--morado)}
+.pasos li:nth-child(2)::before{color:var(--coral-oscuro)}
 .pasos li:nth-child(3)::before{color:var(--verde)}
 .pasos h3{margin-bottom:8px;font-size:1.7rem}
 
-/* Doctora */
-.doctora .par{display:grid;grid-template-columns:6fr 6fr;gap:clamp(32px,6vw,96px);align-items:center}
-.doctora img{object-position:60% 50%}
-.evaluacion img{object-position:72% 50%}
-.doctora p{margin-top:18px;max-width:60ch}
+/* Doctora: la foto empieza como una ventana y se agranda hasta llenar la pantalla */
+.doctora{padding-bottom:calc(var(--aire) + var(--monta))}
+.ventana{position:relative;height:100svh;overflow:hidden;--a:1;clip-path:inset(calc((1 - var(--a))*17%) calc((1 - var(--a))*24%) round calc((1 - var(--a))*50vh + .01px) calc((1 - var(--a))*50vh + .01px) 0 0)}
+.ventana img{width:100%;height:100%;object-fit:cover;object-position:60% 30%;border-radius:0;transform:scale(calc(1.5 - var(--a)*.46))}
+.ventana h2{position:absolute;inset:96px 0 auto;opacity:calc((var(--a) - .4)*3);font-size:clamp(3rem,min(6.4vw,10.4vh),7rem);line-height:.9;color:var(--tinta);word-spacing:100vw;transform:translateX(calc((1 - var(--a))*22%))}
+.con-avance .apertura{height:210vh}
+.con-avance .ventana{position:sticky;top:0}
+.doctora .par{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,6vw,96px);align-items:start;padding-top:var(--aire)}
+.doctora p{font:500 clamp(1.4rem,2.3vw,2.1rem)/1.28 var(--titulos);letter-spacing:-.01em;margin:0 0 1em;max-width:30em}
+.doctora .datos{margin:0;grid-template-columns:minmax(0,1fr);gap:4px}
+.doctora .datos dt{color:#E3F5EC}
+.doctora .datos dd{font:600 1.45rem/1.2 var(--titulos);padding-bottom:18px;margin-bottom:14px;border-bottom:2px solid #5E9C84}
+
+/* Banda de palabras gigantes: corre de lado mientras se baja */
+.banda{white-space:nowrap;font:700 clamp(5rem,15vw,15rem)/1 var(--titulos);letter-spacing:-.05em;color:#46307F;margin-bottom:clamp(32px,5vw,72px);transform:translateX(calc(8vw - var(--c,.2)*115vw))}
+.banda span{margin-right:.22em}
+.banda span:nth-child(even){color:var(--coral)}
+.funcion{overflow:hidden}
+
+/* Textos que se van encendiendo al ritmo de la lectura */
+.lee>span{opacity:.18;transition:opacity .3s}
+.lee>.leida{opacity:1}
+
 .datos{margin-top:28px;display:grid;grid-template-columns:max-content 1fr;gap:8px 24px}
 .datos dt{font-weight:700;color:var(--tinta)}
 
 /* Caso y familias */
-.familias{background:var(--coral);color:var(--tinta)}
 .familias .par{display:grid;gap:clamp(56px,8vw,120px)}
 .caso{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(36px,6vw,96px);align-items:start}
 .caso h2{grid-row:1/4;font-size:clamp(2.6rem,6.6vw,5.8rem)}
@@ -200,7 +234,7 @@ h3{font-size:1.45rem;line-height:1.2;font-weight:600}
 /* Preguntas */
 .preguntas h2{font-size:clamp(2.2rem,4vw,3.4rem)}
 .preguntas .par{display:grid;grid-template-columns:4fr 8fr;gap:clamp(28px,5vw,80px)}
-.preguntas details{border-bottom:1px solid var(--linea)}
+.preguntas details{border-bottom:2px solid #9CCBB8}
 .preguntas summary{display:flex;justify-content:space-between;gap:20px;padding:24px 0;font:600 clamp(1.25rem,2vw,1.6rem)/1.25 var(--titulos);color:var(--tinta);cursor:pointer;list-style:none}
 .preguntas summary::-webkit-details-marker{display:none}
 .preguntas summary::after{content:"+";font-size:1.6rem;line-height:1;color:var(--coral-oscuro)}
@@ -208,12 +242,11 @@ h3{font-size:1.45rem;line-height:1.2;font-weight:600}
 .preguntas details p{padding-bottom:22px;max-width:64ch}
 
 /* Formulario */
-.pedir{background:var(--bruma)}
 .pedir .par{display:grid;grid-template-columns:5fr 6fr;gap:clamp(36px,6vw,96px);align-items:start}
 .quien{display:flex;align-items:center;gap:16px;margin-top:28px;line-height:1.4}
 .quien img{width:72px;height:72px;border-radius:50%;flex:none}
 .directo{margin-top:22px}
-.pedir form,.resultado{background:#fff;border-radius:20px;padding:clamp(24px,4vw,44px)}
+.pedir form,.resultado{background:#fff;color:var(--texto);border-radius:20px;padding:clamp(24px,4vw,44px)}
 .campo{margin-bottom:22px}
 .campo>label:not(.consiento),.campo>legend{display:block;font-weight:700;color:var(--tinta);margin-bottom:7px}
 .campo input:not([type=radio]):not([type=checkbox]),.campo select{width:100%;height:52px;padding:0 14px;border:1.5px solid #8A7DB0;border-radius:10px;background:#fff;color:var(--tinta);font:inherit}
@@ -260,19 +293,18 @@ input[type=radio],input[type=checkbox]{accent-color:var(--morado);width:20px;hei
 .senales-3d .ancho>:not(.boca,ul){grid-column:1/-1}
 .senales-3d .boca{position:sticky;top:88px;align-self:start;height:min(620px,calc(100vh - 120px));margin-top:32px}
 .senales-3d ul{display:block;margin:0;padding-block:16vh 20vh}
-.senales-3d li{min-height:52vh;border-left:4px solid var(--linea);padding-left:28px;transition:border-color .4s}
+.senales-3d li{min-height:52vh;border-left:6px solid #EDB3A9;padding-left:28px;transition:border-color .4s}
 .senales-3d li:last-child{min-height:0}
-.senales-3d li.actual{border-color:var(--coral)}
-.senales-3d li h3{font-size:clamp(1.9rem,3.6vw,3.2rem);line-height:1.02;letter-spacing:-.025em;margin-bottom:14px;color:var(--lila);transition:color .4s}
-.senales-3d li.actual h3{color:var(--tinta)}
+.senales-3d li.actual{border-color:var(--morado)}
+.senales-3d li h3{font-size:clamp(1.9rem,3.6vw,3.2rem);line-height:1.02;letter-spacing:-.025em;margin-bottom:14px;color:#8B6BA8;transform-origin:0 60%;transition:color .4s,transform .6s var(--entrada)}
+.senales-3d li.actual h3{color:var(--tinta);transform:scale(1.12)}
 .senales-3d li p{font-size:1.2rem}
 .senales-3d svg{display:none}
 /* Función y videos */
-.funcion{padding-bottom:0}
 .funcion h2{max-width:13ch;font-size:clamp(2.6rem,7vw,6.4rem)}
 .funcion dl{margin-top:64px}
-.funcion dl>div{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:10px clamp(28px,5vw,80px);align-items:baseline;padding-block:30px;border-top:2px solid var(--linea)}
-.funcion dt{font:600 clamp(1.8rem,3.8vw,3.2rem)/1.05 var(--titulos);letter-spacing:-.025em;color:var(--morado)}
+.funcion dl>div{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:10px clamp(28px,5vw,80px);align-items:baseline;padding-block:30px;border-top:2px solid #584A86}
+.funcion dt{font:600 clamp(1.8rem,3.8vw,3.2rem)/1.05 var(--titulos);letter-spacing:-.025em;color:#C7B8F2}
 .funcion dd{font-size:1.2rem;max-width:44ch}
 @media (min-width:900px){
   .videos:nth-child(n){grid-auto-columns:minmax(0,1fr);gap:28px;overflow:visible;--v:0}
@@ -290,7 +322,7 @@ input[type=radio],input[type=checkbox]{accent-color:var(--morado);width:20px;hei
 /* Páginas de tema */
 .tema{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(32px,6vw,96px);align-items:start}
 .tema>.lado{position:sticky;top:104px}
-.tema .boca{height:400px;background:var(--bruma);border-radius:20px;display:grid;place-items:center;overflow:hidden}
+.tema .boca{height:400px;background:#FBD3CB;border-radius:20px;display:grid;place-items:center;overflow:hidden}
 .tema .boca svg{width:60%}
 .tema .lado .comparar{display:block;background:var(--morado);color:#fff;border-radius:20px;padding:36px 44px 30px;margin:0;max-width:none}
 .migas{font-size:1rem;margin-bottom:22px}
@@ -330,9 +362,11 @@ input[type=radio],input[type=checkbox]{accent-color:var(--morado);width:20px;hei
   .frase .comparar{grid-template-columns:1fr 1fr;gap:20px;max-width:none;justify-self:stretch}
   .con-avance .frase{height:220vh}
   .con-avance .frase>.ancho{top:62px;min-height:calc(100svh - 62px);align-content:center}
-  .marco,.doctora .marco{border-radius:0 28px 28px 0;margin:0 0 0 calc(var(--margen)*-1);order:0}
-  .doctora .marco{border-radius:28px 0 0 28px;margin:0 calc(var(--margen)*-1) 0 0}
+  .marco{border-radius:0 28px 28px 0;margin:0 0 0 calc(var(--margen)*-1)}
   .marco img{height:auto!important}
+  .ventana::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgb(44 33 80/.85))}
+  .ventana h2{inset:auto 0 92px;color:#fff;z-index:1;font-size:16vw}
+  .ventana img{object-position:66% 30%}
   .portada .ancho,.evaluacion .par,.doctora .par{grid-template-columns:minmax(0,1fr)}
   .evaluacion img{aspect-ratio:4/3}
 }
@@ -352,7 +386,7 @@ input[type=radio],input[type=checkbox]{accent-color:var(--morado);width:20px;hei
   .tema>.lado{position:static}
   .tema .boca{height:300px}
   .senales-3d .ancho{display:block}
-  .senales-3d .boca{top:62px;height:40vh;margin:16px calc(var(--margen)*-1) 0;background:#fff;z-index:2}
+  .senales-3d .boca{top:62px;height:40vh;margin:16px calc(var(--margen)*-1) 0;background:var(--fondo);z-index:2}
   .senales-3d ul{padding-block:6vh 8vh}
   .senales-3d li{min-height:44vh;padding-left:20px}
 }
@@ -430,8 +464,11 @@ input[type=radio],input[type=checkbox]{accent-color:var(--morado);width:20px;hei
 @media (prefers-reduced-motion:no-preference){
   .portada .bajada,.portada .acciones,.portada .otros{animation:asienta .5s var(--entrada) calc(var(--n,0)*80ms) backwards;--sube:18px}
   .portada .bajada{--n:3}.portada .acciones{--n:4}.portada .otros{--n:5}
-  .sube .pal>span{animation:palabra .8s var(--entrada) calc(var(--n)*55ms) backwards}
-  .espera .pal>span{transform:translateY(125%)}
+  .sube .pal>span{transform-origin:0 100%;animation:palabra .95s var(--entrada) calc(var(--n)*75ms) backwards}
+  .espera .pal>span{transform:translateY(125%) rotate(9deg)}
+  .con-avance main>.seccion h2{translate:calc((.5 - var(--c,.5))*clamp(24px,7vw,110px)) 0}
+  .crece i{display:inline-block;font-style:normal;transform-origin:50% 86%;animation:crece 3.6s cubic-bezier(.34,1.56,.64,1) calc(1.4s + var(--l)*90ms) infinite}
+  .en-pausa .crece i{animation-play-state:paused}
   .espera+.entrada{opacity:0;translate:0 24px}
   .entrada{transition:opacity .6s .3s,translate .7s var(--entrada) .3s}
   .escena .aro{animation:abre-aro .9s var(--entrada) backwards,gira 26s linear .9s infinite}
@@ -441,7 +478,8 @@ input[type=radio],input[type=checkbox]{accent-color:var(--morado);width:20px;hei
   .escena::before{animation:abre-aro .6s var(--entrada) .1s backwards}
   .escena .persona{animation:llega .7s var(--entrada) .2s backwards}
 }
-@keyframes palabra{from{transform:translateY(125%)}}
+@keyframes palabra{from{transform:translateY(125%) rotate(9deg)}}
+@keyframes crece{0%,62%,100%{transform:none}12%{transform:scale(.72)}30%{transform:scale(1.1)}42%{transform:none}}
 @keyframes abre-aro{from{transform:scale(.82) rotate(-24deg);opacity:0}}
 @keyframes gira{to{transform:rotate(1turn)}}
 @keyframes flota{from{transform:translateY(-9%) rotate(calc(var(--g)*-1))}to{transform:translateY(9%) rotate(var(--g))}}
