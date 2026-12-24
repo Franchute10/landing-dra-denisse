@@ -67,9 +67,18 @@ h3{font-size:1.45rem;line-height:1.2;font-weight:600}
 .portada .otros{margin-top:20px;font-size:1.05rem;max-width:46ch}
 .portada .acciones .enlace{margin:0;padding:12px 10px;font:600 1.125rem/1.2 var(--titulos)}
 .portada .acciones{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:34px}
-.retrato{justify-self:end;width:100%;max-width:500px}
-.retrato img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:250px 250px 16px 16px}
-.retrato figcaption{margin-top:14px;font-size:1.05rem;line-height:1.4}
+.retrato{justify-self:center;width:100%;max-width:600px;text-align:center}
+/* El aro del logo gira detrás de la foto y los dientes flotan a su alrededor */
+.escena{position:relative;aspect-ratio:1;margin:-9% -9% -11%}
+.escena>*{position:absolute;inset:0;width:100%;height:100%}
+.escena .aro{transform-origin:49.93% 49.8%}
+.flotan i{position:absolute;background-image:url(../img/portada-dientes.webp);background-repeat:no-repeat;translate:calc(var(--px,0)*var(--z)*1px) calc(var(--py,0)*var(--z)*1px);transition:translate .5s var(--entrada)}
+.escena::before{content:"";position:absolute;inset:21%;border-radius:50%;background:#D0C7EC;z-index:1}
+.escena .persona{z-index:2}
+.escena .pausa{inset:1% 5% auto auto;width:44px;height:44px;z-index:3;border:0;border-radius:50%;background:#fff;color:var(--morado);cursor:pointer;display:grid;place-items:center}
+.pausa::before{content:"";width:12px;height:14px;border:solid currentColor;border-width:0 4px;box-sizing:border-box}
+.en-pausa .pausa::before{border-width:7px 0 7px 12px;border-color:transparent currentColor;margin-left:3px}
+.retrato figcaption{position:relative;z-index:2;font-size:1.05rem;line-height:1.4}
 .retrato strong,.quien strong{display:block;font:600 1.2rem/1.3 var(--titulos);color:var(--tinta)}
 
 /* El arco dental por edad */
@@ -123,14 +132,20 @@ h3{font-size:1.45rem;line-height:1.2;font-weight:600}
 .que-es dl{display:grid;gap:30px}
 .que-es dt{font:600 1.45rem/1.2 var(--titulos);color:#fff;margin-bottom:6px}
 .que-es dd{max-width:60ch}
-.pasos{counter-reset:p;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:72px;padding-top:44px;border-top:1px solid #7A65B5}
+.evaluacion{padding-bottom:0}
+.evaluacion .par{display:grid;grid-template-columns:7fr 6fr;gap:clamp(32px,5vw,80px);align-items:center}
+.evaluacion img,.doctora img,.texto .foto img{width:100%;height:auto;object-fit:cover;border-radius:20px;background:var(--bruma)}
+.evaluacion img{aspect-ratio:1}
+.texto .foto{margin-top:28px}
+.texto .foto img{aspect-ratio:16/10}
+.pasos{counter-reset:p;display:grid;gap:26px;margin-top:32px}
 .pasos li{counter-increment:p}
 .pasos h3::before{content:counter(p) ". "}
 .pasos h3{margin-bottom:8px}
 
 /* Doctora */
-.doctora .par{display:grid;grid-template-columns:4fr 6fr;gap:clamp(32px,6vw,96px);align-items:center}
-.doctora img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:200px 200px 12px 12px;background:var(--bruma)}
+.doctora .par{display:grid;grid-template-columns:6fr 6fr;gap:clamp(32px,6vw,96px);align-items:center}
+.doctora img{aspect-ratio:4/3;object-position:60% 50%}
 .doctora p{margin-top:18px;max-width:60ch}
 .datos{margin-top:28px;display:grid;grid-template-columns:max-content 1fr;gap:8px 24px}
 .datos dt{font-weight:700;color:var(--tinta)}
@@ -259,10 +274,13 @@ input[type=radio],input[type=checkbox]{accent-color:var(--morado);width:20px;hei
   .menu nav{position:absolute;right:0;top:calc(100% + 14px);width:270px;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:10px 20px}
   .menu nav a{display:block;padding:12px 0;color:var(--tinta);text-decoration:none}
   .cabecera .ancho{gap:18px}
-  .portada .ancho,.edades,.que-es .par,.familias .par,.preguntas .par,.pedir .par{grid-template-columns:minmax(0,1fr)}
+  .edades,.que-es .par,.familias .par,.preguntas .par,.pedir .par{grid-template-columns:minmax(0,1fr)}
   .senales ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .portada .bajada{max-width:46ch}
-  .retrato{justify-self:start;max-width:480px}
+}
+@media (max-width:760px){
+  .portada .ancho,.evaluacion .par,.doctora .par{grid-template-columns:minmax(0,1fr)}
+  .evaluacion img{aspect-ratio:4/3}
 }
 @media (max-width:640px){
   body{font-size:1.0625rem}
@@ -271,8 +289,7 @@ input[type=radio],input[type=checkbox]{accent-color:var(--morado);width:20px;hei
   .portada .ancho{padding-block:30px 40px;gap:30px}
   .portada .bajada{font-size:1.15rem;margin-top:16px}
   .portada .acciones{margin-top:22px}
-  .funcion dl,.pasos,.lugares,.doctora .par,.servicios li{grid-template-columns:minmax(0,1fr)}
-  .doctora img{max-width:320px}
+  .funcion dl,.lugares,.servicios li{grid-template-columns:minmax(0,1fr)}
   .senales h3{font-size:1.25rem}
   .nota-edad{min-height:8.2em}
 }
@@ -355,6 +372,21 @@ input[type=radio],input[type=checkbox]{accent-color:var(--morado);width:20px;hei
   :is(.menu nav,.chat-opciones,.en-fila)>:nth-child(5){--n:4}
   :is(.menu nav,.chat-opciones,.en-fila)>:nth-child(n+6){--n:5}
 }
+/* Portada: primero el texto, luego el aro y al final la foto, que sube y se asienta */
+@media (prefers-reduced-motion:no-preference){
+  .portada h1,.portada .bajada,.portada .acciones,.portada .otros{animation:asienta .5s var(--entrada) calc(var(--n,0)*80ms) backwards;--sube:18px}
+  .portada .bajada{--n:1}.portada .acciones{--n:2}.portada .otros{--n:3}
+  .escena .aro{animation:abre-aro .9s var(--entrada) backwards,gira 26s linear .9s infinite}
+  .flotan{animation:abre-aro .9s var(--entrada) .15s backwards}
+  .flotan i{animation:flota var(--t) ease-in-out infinite alternate}
+  .en-pausa :is(.aro,.flotan i){animation-play-state:paused}
+  .escena::before{animation:abre-aro .6s var(--entrada) .1s backwards}
+  .escena .persona{animation:llega .7s var(--entrada) .2s backwards}
+}
+@keyframes abre-aro{from{transform:scale(.82) rotate(-24deg);opacity:0}}
+@keyframes gira{to{transform:rotate(1turn)}}
+@keyframes flota{from{transform:translateY(-9%) rotate(calc(var(--g)*-1))}to{transform:translateY(9%) rotate(var(--g))}}
+@keyframes llega{from{transform:translateY(5%) scale(.97);opacity:0}}
 @media (prefers-reduced-motion:no-preference) and (max-width:640px){
   .chat{animation-name:sube}
 }
