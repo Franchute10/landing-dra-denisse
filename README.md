@@ -10,6 +10,7 @@ Web estática, sin compilación ni dependencias. Para verla en tu computadora: `
 | `404.html`, `robots.txt`, `sitemap.xml`, `site.webmanifest` | Página de error y archivos para buscadores y navegadores |
 | `privacidad.html` | Política de privacidad |
 | `js/config.js` | WhatsApp y dónde se guardan los contactos |
+| `js/menu.js` | Menú del celular |
 | `js/arco.js` | Dibujo de los dientes según la edad |
 | `js/dientes3d.js` | Motor 3D propio (5 KB comprimido) y formas de los dientes |
 | `js/portada3d.js`, `js/mordida3d.js` | Escenas 3D de la portada y de las cuatro señales |
@@ -23,7 +24,7 @@ Web estática, sin compilación ni dependencias. Para verla en tu computadora: `
 
 ## Dónde se guardan los contactos
 
-Con `supabaseUrl` y `supabaseClave` puestos en `js/config.js`, el formulario guarda en el sistema interno. Mientras estén vacíos, usa el Apps Script de Google Sheets y el asistente no muestra horarios: toma el pedido y sigue por WhatsApp.
+Con `entradaUrl` y `turnstileClave` puestos en `js/config.js`, el formulario guarda en el sistema interno. Los pedidos pasan por el Worker `ortobalance-entrada`, que descarta robots con Cloudflare Turnstile y limita los envíos por visitante. Mientras estén vacíos, usa el Apps Script de Google Sheets y el asistente no muestra horarios: toma el pedido y sigue por WhatsApp.
 
 La página dice "Recibimos tu pedido" solo si la respuesta es `{"ok": true}`. En el Apps Script también se acepta `{"result": "success"}`. Con cualquier otra respuesta, pide enviar los datos por WhatsApp. El Apps Script publicado ya responde así (probado el 2026-12-22, la fila llega a la pestaña `Leads`). Si se cambia, `doPost` debe seguir terminando así:
 
@@ -31,6 +32,18 @@ La página dice "Recibimos tu pedido" solo si la respuesta es `{"ok": true}`. En
 return ContentService.createTextOutput(JSON.stringify({ ok: true }))
   .setMimeType(ContentService.MimeType.JSON);
 ```
+
+## Seguridad
+
+Cada página lleva una política de contenido (`Content-Security-Policy`) que solo permite cargar programas y enviar datos a los servicios que usa la web. Si se agrega un servicio nuevo, hay que sumar su dirección ahí en todas las páginas o el navegador lo bloqueará. Por eso no se puede poner código dentro del HTML: va en un archivo de `js/`.
+
+Al conectar el sistema interno:
+
+```sh
+sed -i 's|connect-src .self.|& https://DIRECCION-DEL-WORKER|' *.html
+```
+
+Y sumar a `privacidad.html` que Cloudflare comprueba que quien envía el formulario no sea un robot.
 
 ## Asistente
 
