@@ -494,3 +494,5 @@ input[type=radio],input[type=checkbox]{accent-color:var(--morado);width:20px;hei
 @keyframes sube{from{transform:translateY(60px);opacity:0}}
 @keyframes baja{from{transform:translateY(-12px);opacity:0}}
 @keyframes asienta{from{transform:translateY(var(--sube,8px));opacity:0}}
+
+.verificacion{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:100}

@@ -2,6 +2,7 @@
 <html lang="es-PE">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://tiles.openfreemap.org https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; frame-src https://challenges.cloudflare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Expansor de paladar en niños: a qué edad | OrtoBalance</title>
 <meta name="description" content="Para qué sirve el expansor de paladar, a qué edad se usa, si duele, cuánto dura y cómo limpiarlo. Evaluación en Surco y Miraflores, Lima.">
@@ -111,11 +112,7 @@
   <ul class="chat-mensajes" id="chat-mensajes" role="log" aria-live="polite"></ul>
   <form id="chat-form"><input id="chat-texto" aria-label="Escribe tu pregunta" placeholder="Escribe tu pregunta" maxlength="300" autocomplete="off"><button class="boton" type="submit">Enviar</button></form>
 </section>
-<script>
-document.querySelectorAll('.menu a').forEach(function (a) {
-  a.addEventListener('click', function () { a.closest('details').open = false; });
-});
-</script>
+<script src="js/menu.js"></script>
 <script src="js/config.js"></script>
 <script src="js/contactos.js"></script>
 <script src="js/medicion.js"></script>

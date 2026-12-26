@@ -37,14 +37,52 @@ window.OrtoContactos = (function () {
       .then(function (r) { clearTimeout(reloj); return r || {}; });
   }
 
-  function rpc(funcion, p) {
-    return pedir(cfg.supabaseUrl.replace(/\/$/, '') + '/rest/v1/rpc/' + funcion,
-      { 'Content-Type': 'application/json', apikey: cfg.supabaseClave }, { p: p });
+  function rpc(funcion, p, verificacion) {
+    return pedir(cfg.entradaUrl.replace(/\/$/, '') + '/' + funcion,
+      { 'Content-Type': 'application/json' }, { p: p, verificacion: verificacion });
+  }
+
+  // Verificación de Cloudflare: casi siempre es invisible. Se descarga recién al enviar.
+  var turnstileListo;
+  function cargarTurnstile() {
+    turnstileListo = turnstileListo || new Promise(function (listo, falla) {
+      var s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.onload = listo;
+      s.onerror = function () { turnstileListo = null; s.remove(); falla(); };
+      document.head.appendChild(s);
+    });
+    return turnstileListo;
+  }
+
+  // Cada verificación sirve para un solo envío. Sin respuesta en 60 segundos, sigue sin ella y la salida es WhatsApp
+  function verificar() {
+    return cargarTurnstile().then(function () {
+      return new Promise(function (listo) {
+        var caja = document.createElement('div');
+        caja.className = 'verificacion';
+        document.body.appendChild(caja);
+        var id, reloj = setTimeout(function () { cerrar(''); }, 60000);
+        function cerrar(v) {
+          clearTimeout(reloj);
+          setTimeout(function () { if (id) turnstile.remove(id); caja.remove(); });
+          listo(v);
+        }
+        id = turnstile.render(caja, {
+          sitekey: cfg.turnstileClave, appearance: 'interaction-only', language: 'es',
+          callback: cerrar, 'error-callback': function () { cerrar(''); return true; }
+        });
+      });
+    }).catch(function () { return ''; });
+  }
+
+  function enviar(funcion, p) {
+    return verificar().then(function (v) { return v ? rpc(funcion, p, v) : {}; });
   }
 
   // Resuelve con true solo si el servidor confirma el guardado
   function guardar(d) {
-    if (cfg.supabaseUrl) return rpc('registrar_contacto', d).then(function (r) { return r.ok === true; });
+    if (cfg.entradaUrl) return enviar('registrar_contacto', d).then(function (r) { return r.ok === true; });
     if (d.website) return Promise.resolve(false);
     // Hoja de Google actual: conserva los nombres de columna que ya usa
     return pedir(cfg.appsScriptUrl, { 'Content-Type': 'text/plain;charset=utf-8' }, {
@@ -59,14 +97,14 @@ window.OrtoContactos = (function () {
 
   // Horarios libres. Lista vacía si el sistema aún no está conectado o no responde
   function horarios(consultorio) {
-    if (!cfg.supabaseUrl) return Promise.resolve([]);
+    if (!cfg.entradaUrl) return Promise.resolve([]);
     return rpc('horarios_disponibles', { consultorio: consultorio, dias: 21 })
       .then(function (r) { return r.ok === true && r.horarios || []; });
   }
 
   // Resuelve con 'apartado', 'ocupado', 'limite' o 'error'
   function solicitarCita(d, horarioId) {
-    return rpc('solicitar_cita', Object.assign({ horario_id: horarioId }, d))
+    return enviar('solicitar_cita', Object.assign({ horario_id: horarioId }, d))
       .then(function (r) { return r.ok === true ? 'apartado' : r.motivo || 'error'; });
   }
 

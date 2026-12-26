@@ -2,12 +2,13 @@
 window.ORTOBALANCE = {
   whatsapp: '51902508768',
 
-  // Sistema interno (Supabase). Con ambos valores puestos, el formulario guarda allí.
-  // La clave es la pública ("publishable" o "anon"), nunca la de servicio.
-  supabaseUrl: '',
-  supabaseClave: '',
+  // Sistema interno. Con ambos valores puestos, la web guarda allí, pasando por el filtro contra robots.
+  // entradaUrl: dirección del Worker "ortobalance-entrada". turnstileClave: la "site key", que es pública.
+  // Al llenarlos, agrega entradaUrl a connect-src en la política de contenido de cada página (ver README).
+  entradaUrl: '',
+  turnstileClave: '',
 
-  // Hoja de Google actual. Solo se usa mientras supabaseUrl esté vacío.
+  // Hoja de Google actual. Solo se usa mientras entradaUrl esté vacío.
   appsScriptUrl: 'https://script.google.com/macros/s/AKfycbzO4Z5S679vMAhKZ-LHd75E_hklR4dnCIL8M2BC-Dtr3TcE6Wbv3jyMtzEpBlIcRJr-Dw/exec',
 
   // Código de Google Analytics. Vacío: no se mide ni se pregunta nada.
